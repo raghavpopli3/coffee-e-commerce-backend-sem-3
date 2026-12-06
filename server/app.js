@@ -67,9 +67,9 @@ export function createApp() {
   app.use('/api/orders', orderRoutes);
   app.use('/api/admin', adminRoutes);
 
-  // Serve built Vite SPA in production when dist exists
+  // Serve built Vite SPA in production when running standalone Node server (not Vercel CDN)
   const isProd = process.env.NODE_ENV === 'production' || process.argv.includes('--prod');
-  if (fs.existsSync(distDir) && isProd) {
+  if (fs.existsSync(distDir) && isProd && !process.env.VERCEL) {
     app.use(express.static(distDir));
     app.get(/^(?!\/api).*/, (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));

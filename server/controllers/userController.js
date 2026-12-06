@@ -1,4 +1,4 @@
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 import { Address } from '../models/Address.js';
 import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
